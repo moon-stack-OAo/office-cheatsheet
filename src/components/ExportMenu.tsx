@@ -1,17 +1,17 @@
 import {useEffect, useRef, useState} from 'react'
 import {Check, ChevronDown, FileDown, FileSpreadsheet, FileText, Loader2, Printer} from 'lucide-react'
-import type {Dict} from '../i18n'
 import type {ExportEntry} from '../utils/export'
 import {exportExcel, exportMarkdown, exportPrint, exportWord} from '../utils/export'
+import {usePrefs} from '../context/PrefsContext'
 
 interface Props {
   entries: ExportEntry[]
-  t: Dict
 }
 
 type Format = 'excel' | 'word' | 'md' | 'print'
 
-export default function ExportMenu({ entries, t }: Props) {
+export default function ExportMenu({ entries }: Props) {
+  const { t } = usePrefs()
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState<Format | null>(null)
   const [done, setDone] = useState<Format | null>(null)

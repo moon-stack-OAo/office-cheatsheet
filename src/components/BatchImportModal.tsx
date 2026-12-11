@@ -3,13 +3,13 @@ import {AlertTriangle, CheckCircle2, FileInput, X} from 'lucide-react'
 import type {AppKey, Entry} from '../types'
 import type {Dict} from '../i18n'
 import {fmt} from '../i18n'
+import {usePrefs} from '../context/PrefsContext'
 
 interface Props {
   appKey: AppKey
   categories: string[]
   onImport: (entries: Array<Entry & { app: AppKey }>) => void
   onClose: () => void
-  t: Dict
 }
 
 interface Failure {
@@ -57,7 +57,8 @@ function parse(text: string, appKey: AppKey, t: Dict): ParseResult {
   return { entries, failures }
 }
 
-export default function BatchImportModal({ appKey, categories, onImport, onClose, t }: Props) {
+export default function BatchImportModal({ appKey, categories, onImport, onClose }: Props) {
+  const { t } = usePrefs()
   const [text, setText] = useState('')
   const [result, setResult] = useState<ParseResult | null>(null)
 

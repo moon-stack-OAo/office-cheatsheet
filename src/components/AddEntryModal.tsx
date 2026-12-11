@@ -1,17 +1,17 @@
 import {useState} from 'react'
 import {Plus, X} from 'lucide-react'
 import type {AppKey, Entry} from '../types'
-import type {Dict} from '../i18n'
+import {usePrefs} from '../context/PrefsContext'
 
 interface Props {
   appKey: AppKey
   categories: string[]
   onAdd: (entry: Entry & { app: AppKey }) => void
   onClose: () => void
-  t: Dict
 }
 
-export default function AddEntryModal({ appKey, categories, onAdd, onClose, t }: Props) {
+export default function AddEntryModal({ appKey, categories, onAdd, onClose }: Props) {
+  const { t } = usePrefs()
   const [name, setName] = useState('')
   const [category, setCategory] = useState(categories[0] ?? '自定义')
   const [purpose, setPurpose] = useState('')

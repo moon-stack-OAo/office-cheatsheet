@@ -17,7 +17,9 @@
 ```bash
 npm install          # 安装依赖
 npm run dev          # 开发服务器：http://127.0.0.1:5173
+npm run typecheck    # 仅 TypeScript 类型检查（不打包）
 npm run build        # 类型检查 + 构建，产物在 dist/
+npm run build:only   # 跳过类型检查，仅 Vite 打包
 npm run preview      # 本地预览构建产物
 ```
 
@@ -40,6 +42,10 @@ PORT=8080 bash deploy/serve.sh     # 默认 8080，PORT 可改
 ```
 
 若要在自有服务器用 Nginx 托管，`deploy/nginx.conf.example`（根路径）和 `deploy/nginx.proxy.conf.example`（子路径反代）是现成模板。注意：Pages 与内网服务器是两套独立部署，按需选择其一即可。
+
+## 架构
+
+`App` 为编排层，全局状态经 Context（Prefs → UserData → Toast）与 hooks 拆分；分层与数据流见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。结构性改动后按 [docs/REGRESSION.md](docs/REGRESSION.md) 手动回归。
 
 ## 数据文件与编辑方法
 

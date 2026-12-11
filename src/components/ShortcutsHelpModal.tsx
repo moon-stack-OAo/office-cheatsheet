@@ -1,12 +1,12 @@
 import {CircleHelp, X} from 'lucide-react'
-import type {Dict} from '../i18n'
+import {usePrefs} from '../context/PrefsContext'
 
 interface Props {
   onClose: () => void
-  t: Dict
 }
 
-export default function ShortcutsHelpModal({ onClose, t }: Props) {
+export default function ShortcutsHelpModal({ onClose }: Props) {
+  const { t } = usePrefs()
   const shortcuts: Array<{ keys: string[]; desc: string }> = [
     { keys: ['/'], desc: t.scFocus },
     { keys: ['j'], desc: t.scNext },

@@ -3,7 +3,7 @@
  * 不引入任何依赖；所有文本（含 token 内部）都会经过 HTML 转义，避免 XSS。
  */
 
-export function escapeHtml(text: string): string {
+function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

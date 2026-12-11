@@ -1,19 +1,17 @@
 import {useState} from 'react'
 import {CalendarDays, Check, Copy, Shuffle, Star, X} from 'lucide-react'
 import type {AppKey, Entry} from '../types'
-import type {Dict} from '../i18n'
+import {fmt} from '../i18n'
 import {highlight} from '../utils/highlight'
+import {usePrefs} from '../context/PrefsContext'
+import {useUserData} from '../context/UserDataContext'
+import {useAppToast} from '../context/ToastContext'
 
 export type DailyEntry = Entry & { app: AppKey; appLabel: string }
 
 interface Props {
   entries: DailyEntry[]
-  isFav: (id: string) => boolean
-  onToggleFav: (id: string) => void
-  /** 复制写法时的回调（记录频次 + 提示） */
-  onCopy: (entry: DailyEntry) => void
   onClose: () => void
-  t: Dict
 }
 
 function todayKey(): string {
@@ -43,7 +41,10 @@ async function copyText(text: string): Promise<void> {
   }
 }
 
-export default function DailyPickModal({ entries, isFav, onToggleFav, onCopy, onClose, t }: Props) {
+export default function DailyPickModal({ entries, onClose }: Props) {
+  const { t } = usePrefs()
+  const { isFav, toggle, recordCopy } = useUserData()
+  const { pushToast } = useAppToast()
   const [dateKey] = useState(todayKey)
   const [index, setIndex] = useState(() => (entries.length ? seedIndex(dateKey, entries.length) : 0))
   const [copied, setCopied] = useState(false)
@@ -63,7 +64,8 @@ export default function DailyPickModal({ entries, isFav, onToggleFav, onCopy, on
   const copySyntax = async () => {
     if (!entry) return
     await copyText(entry.syntax)
-    onCopy(entry)
+    recordCopy(entry.id)
+    pushToast(fmt(t.copyToast, { name: entry.name }))
     setCopied(true)
     window.setTimeout(() => setCopied(false), 1500)
   }
@@ -110,7 +112,7 @@ export default function DailyPickModal({ entries, isFav, onToggleFav, onCopy, on
                 {copied ? <Check size={14} strokeWidth={1.5} /> : <Copy size={14} strokeWidth={1.5} />}
                 {copied ? t.copied : t.copySyntax}
               </button>
-              <button className={`btn ${fav ? 'daily-fav-on' : ''}`} onClick={() => onToggleFav(entry.id)}>
+              <button className={`btn ${fav ? 'daily-fav-on' : ''}`} onClick={() => toggle(entry.id)}>
                 <Star size={14} strokeWidth={1.5} fill={fav ? 'currentColor' : 'none'} />
                 {fav ? t.unfav : t.fav}
               </button>

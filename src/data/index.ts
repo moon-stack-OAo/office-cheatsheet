@@ -58,7 +58,3 @@ export const apps: AppData[] = [
     entries: wpsEntries,
   },
 ]
-
-export const allEntries = apps.flatMap((app) =>
-  app.entries.map((entry) => ({ ...entry, app: app.key, appLabel: app.label })),
-)

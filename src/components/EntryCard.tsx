@@ -1,8 +1,8 @@
 import {useState} from 'react'
 import {Bookmark, Check, Copy, Pencil, Star, Trash2} from 'lucide-react'
 import type {Entry} from '../types'
-import type {Dict} from '../i18n'
 import {highlight} from '../utils/highlight'
+import {usePrefs} from '../context/PrefsContext'
 
 interface Props {
   entry: Entry
@@ -21,13 +21,13 @@ interface Props {
   cardId?: string
   /** 是否被键盘焦点高亮 */
   focused?: boolean
-  t: Dict
 }
 
 export default function EntryCard({
   entry, isFav, onToggleFav, onRemove, personalNote, copyCount = 0, onEditNote, onCopy,
-  cardId, focused = false, t,
+  cardId, focused = false,
 }: Props) {
+  const { t } = usePrefs()
   const [copied, setCopied] = useState<'syntax' | 'example' | null>(null)
 
   const copy = async (text: string, which: 'syntax' | 'example') => {

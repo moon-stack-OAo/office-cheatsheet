@@ -1,18 +1,18 @@
 import {useState} from 'react'
 import {StickyNote, X} from 'lucide-react'
 import type {Entry} from '../types'
-import type {Dict} from '../i18n'
 import {fmt} from '../i18n'
+import {usePrefs} from '../context/PrefsContext'
 
 interface Props {
   entry: Entry
   note: string
   onSave: (text: string) => void
   onClose: () => void
-  t: Dict
 }
 
-export default function NoteModal({ entry, note, onSave, onClose, t }: Props) {
+export default function NoteModal({ entry, note, onSave, onClose }: Props) {
+  const { t } = usePrefs()
   const [text, setText] = useState(note)
 
   const submit = (e: React.FormEvent) => {

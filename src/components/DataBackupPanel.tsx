@@ -1,19 +1,14 @@
 import {useRef} from 'react'
 import {Database, Download, FileInput, Upload} from 'lucide-react'
 import type {AppKey, BackupData, Entry} from '../types'
-import type {Dict} from '../i18n'
 import {fmt} from '../i18n'
-import type {ToastType} from './Toast'
+import {usePrefs} from '../context/PrefsContext'
+import {useUserData} from '../context/UserDataContext'
+import {useAppToast} from '../context/ToastContext'
 
 interface Props {
-  favorites: string[]
-  custom: Array<Entry & { app: AppKey }>
-  customCategories: Record<AppKey, string[]>
-  entryNotes: Record<string, string>
   onImport: (data: BackupData) => void
-  onToast: (message: string, type: ToastType) => void
   onOpenBatchImport: () => void
-  t: Dict
 }
 
 function stamp() {
@@ -39,16 +34,17 @@ function validateBackup(value: unknown): BackupData | null {
   }
 }
 
-export default function DataBackupPanel({
-  favorites, custom, customCategories, entryNotes, onImport, onToast, onOpenBatchImport, t,
-}: Props) {
+export default function DataBackupPanel({ onImport, onOpenBatchImport }: Props) {
+  const { t } = usePrefs()
+  const { favs, custom, customCategories, entryNotes } = useUserData()
+  const { pushToast } = useAppToast()
   const fileRef = useRef<HTMLInputElement>(null)
 
   const exportBackup = () => {
     const data: BackupData = {
       version: 1,
       exportedAt: new Date().toISOString(),
-      favorites,
+      favorites: favs,
       custom,
       customCategories,
       entryNotes,
@@ -62,7 +58,7 @@ export default function DataBackupPanel({
     a.click()
     a.remove()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-    onToast(t.backupDone, 'success')
+    pushToast(t.backupDone, 'success')
   }
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -74,16 +70,16 @@ export default function DataBackupPanel({
       try {
         const data = validateBackup(JSON.parse(String(reader.result)))
         if (!data) {
-          onToast(t.badBackup, 'error')
+          pushToast(t.badBackup, 'error')
           return
         }
         onImport(data)
-        onToast(fmt(t.restored, { c: data.custom.length, f: data.favorites.length }), 'success')
+        pushToast(fmt(t.restored, { c: data.custom.length, f: data.favorites.length }), 'success')
       } catch {
-        onToast(t.invalidJson, 'error')
+        pushToast(t.invalidJson, 'error')
       }
     }
-    reader.onerror = () => onToast(t.readFail, 'error')
+    reader.onerror = () => pushToast(t.readFail, 'error')
     reader.readAsText(file)
   }
 
