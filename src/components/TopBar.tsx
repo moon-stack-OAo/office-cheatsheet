@@ -1,4 +1,4 @@
-import {CalendarDays, Maximize2, Moon, Sun} from 'lucide-react'
+import {ArrowLeft, CalendarDays, Maximize2, Moon, Sun} from 'lucide-react'
 import type {ExportScope} from '../types'
 import type {ExportEntry} from '../utils/export'
 import {usePrefs} from '../context/PrefsContext'
@@ -18,10 +18,17 @@ export default function TopBar({
   onScopeChange, onShowDaily, onEnterImmersive,
 }: Props) {
   const { t, locale, theme, toggleLocale, toggleTheme } = usePrefs()
+  const showPortal = window.location.hostname.replace(/\.$/, '').endsWith('.frdmworks.xyz')
 
   return (
     <header className="topbar">
       <div className="brand">
+        {showPortal && (
+          <a className="portal-link" href="https://frdmworks.xyz/" aria-label={t.backToPortal} title={t.backToPortal}>
+            <ArrowLeft size={18} aria-hidden="true" />
+            <span>FRDM Works</span>
+          </a>
+        )}
         <BrandMark />
         <div>
           <h1>{t.brandTitle}</h1>

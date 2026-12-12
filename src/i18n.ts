@@ -10,6 +10,7 @@ export function fmt(template: string, vars: Record<string, string | number>): st
 const zh = {
   loading: '正在加载数据…',
   brandTitle: '办公速查手册',
+  backToPortal: '返回 FRDM Works 项目导航',
   brandSubtitle: '公式、快捷键与技巧，本机速查复制',
   exportScope: '导出范围',
   scopeCurrent: '当前应用',
@@ -169,6 +170,7 @@ export type Dict = Record<keyof typeof zh, string>
 const en: Dict = {
   loading: 'Loading data…',
   brandTitle: 'Office Cheatsheet',
+  backToPortal: 'Back to FRDM Works project index',
   brandSubtitle: 'Formulas, shortcuts and tips — search and copy locally',
   exportScope: 'Scope',
   scopeCurrent: 'Current app',
